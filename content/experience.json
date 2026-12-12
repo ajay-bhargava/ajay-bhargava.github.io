@@ -1,0 +1,56 @@
+[
+  {
+    "org": "Plan Monster",
+    "role": "Co-founder / CTO",
+    "dates": "Jan 2026 – Present",
+    "summary": "I built an AI assistant that connects conversations across iMessage, SMS, WhatsApp, and web chat."
+  },
+  {
+    "org": "BATS-TOI",
+    "role": "Contract CTO",
+    "dates": "Jul 2025 – Jan 2026",
+    "summary": "I built an augmented reality football playbook that let coaches broadcast plays to players in real time."
+  },
+  {
+    "org": "With Context",
+    "role": "Founder",
+    "dates": "Jul 2025 – Present",
+    "summary": "I developed voice agents to help staff process medical insurance prior authorization requests."
+  },
+  {
+    "org": "Bynd.Bio",
+    "role": "Co-founder & CTO",
+    "dates": "Oct 2024 – Jun 2025",
+    "summary": "I built AI tools that converted laboratory protocols and work orders into reusable structured data."
+  },
+  {
+    "org": "TetraScience",
+    "role": "Senior Data Architect",
+    "dates": "Oct 2022 – Apr 2024",
+    "summary": "I built an internal tool that turned scientific data into visualizations in response to conversational queries."
+  },
+  {
+    "org": "Actuate AI",
+    "role": "Senior Data Scientist",
+    "dates": "Oct 2021 – Oct 2022",
+    "summary": "I built a YOLO segmentation model that detected falls in real time from more than 30 feet away."
+  },
+  {
+    "org": "Regeneron",
+    "role": "Associate Scientist – Imaging Machine Learning",
+    "dates": "Oct 2020 – Oct 2021",
+    "summary": "I built a toolkit to align 3D histopathology images with micro-CT scans."
+  },
+  {
+    "org": "GSK",
+    "role": "AI/ML Researcher",
+    "dates": "Mar 2020 – Oct 2020",
+    "summary": "I trained a generative model to simulate hematoxylin and eosin staining in images of unstained tissue."
+  },
+  {
+    "org": "King’s College London / Francis Crick Institute",
+    "role": "Doctorate in Computational Biology",
+    "dates": "Sep 2016 – Dec 2020",
+    "summary": "I wrote R routines to analyze how genetically distinct subclones expanded over time in mouse lung tumors."
+  }
+]

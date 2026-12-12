@@ -1,0 +1,12 @@
+---
+import Layout from '../../Layout.astro';
+import { posts } from '../../posts.js';
+export function getStaticPaths() {
+  return posts.map(post => ({params:{path:post.path},props:post}));
+}
+const { title, description, label, Content } = Astro.props;
+---
+<Layout {title} {description} {label}>
+  <article><Content /></article>
+  <p><a href="/writing/">← All writing</a></p>
+</Layout>

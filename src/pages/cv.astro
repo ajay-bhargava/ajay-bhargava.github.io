@@ -1,0 +1,12 @@
+---
+import Layout from '../Layout.astro';
+import experience from '../../content/experience.json';
+---
+<Layout title="Ajay Bhargava, PhD" description="Experience in AI engineering, scientific software, imaging, and computational biology." label="New York · Scientist and software engineer">
+  <p><a href="/ajay-bhargava.pdf" download>Download CV (PDF)</a> · <a href="https://scholar.google.com/citations?user=Cr4HEHYAAAAJ">Publications</a></p>
+  {experience.map(({org,role,dates,summary}) => <section>
+    <h2>{org}</h2>
+    <p class="meta">{role} · {dates}</p>
+    <p>{summary}</p>
+  </section>)}
+</Layout>

@@ -1,0 +1,12 @@
+---
+import Layout from '../Layout.astro';
+import { posts } from '../posts.js';
+---
+<Layout title="Writing" description="Notes on computer vision, AI agents, scientific research, and building software.">
+  {posts.map(post => <section>
+    <h2><a href={post.link}>{post.title}</a></h2>
+    <time datetime={post.date}>{post.label}</time>
+    <p>{post.description}</p>
+  </section>)}
+  <p><a href="/feed.xml">Follow via RSS</a></p>
+</Layout>
