@@ -1,6 +1,8 @@
 ---
 import Layout from '../../Layout.astro';
-import { posts } from '../../posts.js';
+import { type Post, posts } from '../../posts';
+
+type Props = Post;
 export function getStaticPaths() {
   return posts.map(post => ({params:{path:post.path},props:post}));
 }

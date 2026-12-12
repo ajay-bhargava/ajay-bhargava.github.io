@@ -1,5 +1,12 @@
 ---
 import './styles.css';
+
+interface Props {
+  title: string;
+  description: string;
+  label?: string;
+  home?: boolean;
+}
 const { title, description, label, home = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---

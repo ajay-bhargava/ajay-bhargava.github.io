@@ -7,14 +7,28 @@
     "build": "node scripts/cv.mjs && astro build && npm run audit:hosting",
     "audit:hosting": "node scripts/check.mjs",
     "preview": "astro preview",
-    "deploy:check": "npm run build && wrangler deploy --dry-run",
-    "deploy": "npm run build && wrangler deploy"
+    "format": "biome check --write",
+    "lint": "biome check --error-on-warnings && oxlint --type-aware --deny-warnings src scripts astro.config.mjs cloudflare.config.ts",
+    "typecheck": "astro check && tsc --noEmit",
+    "check": "npm run typecheck && npm run lint && npm run build",
+    "deploy:check": "npm run check && cf deploy ./dist --dry-run",
+    "deploy": "npm run check && cf deploy ./dist",
+    "preview:deploy": "npm run check && cf previews deploy ./dist --preview-name review"
   },
   "dependencies": {
-    "astro": "7.5.1",
     "@astrojs/rss": "^4.0.0",
-    "pdfkit": "^0.17.2",
+    "astro": "7.5.1",
     "cheerio": "^1.1.0",
-    "wrangler": "4.173.1"
+    "pdfkit": "^0.17.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "24.19.5",
+    "@types/pdfkit": "0.17.7",
+    "cf": "1.0.0",
+    "oxlint": "1.97.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "typescript": "6.0.3"
   }
 }
