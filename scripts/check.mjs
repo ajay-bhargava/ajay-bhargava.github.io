@@ -71,15 +71,7 @@ assert.equal(
   html.filter((f) => f.startsWith('blog/')).length,
 );
 assert.equal(read('ajay-bhargava.pdf').slice(0, 5), '%PDF-');
-console.log(
-  `Checked ${html.length} pages and ${media.size} media files. Retirement ledger: RETIREMENT.md`,
-);
-console.log(
-  readFileSync('RETIREMENT.md', 'utf8')
-    .split('\n')
-    .filter((line) => line.startsWith('- [ ]'))
-    .join('\n'),
-);
+console.log(`Checked ${html.length} pages and ${media.size} media files.`);
 if (errors.size) throw Error([...errors].join('\n'));
 console.log(
   'No known legacy host references detected in site text. This does NOT verify traffic, DNS or other consumers.',
