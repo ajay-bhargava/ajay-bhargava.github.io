@@ -1,7 +1,7 @@
 ---
 title: "I wanted to know what my AI agent wasn't saying."
 description: "Two models, a little over a terabyte of weights and a rather small change to a TypeScript file."
-date: "2026-12-16"
+date: "2026-12-17"
 ---
 
 If I change the model in my coding agent and leave it in exactly the same directory, will it finish the job the last one refused to do?
