@@ -54,7 +54,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24.x
-      - run: npm ci --ignore-scripts --omit=dev
+      # The pinned cf CLI is a dev dependency.
+      - run: npm ci --ignore-scripts --include=dev
       - uses: actions/download-artifact@v4
         with:
           name: site
