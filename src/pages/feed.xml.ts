@@ -13,6 +13,8 @@ export function GET({ site }: APIContext) {
       link,
       description,
       pubDate: new Date(date),
+      // Keep the original GUIDs so feed readers don't mark old posts as new.
+      customData: `<guid isPermaLink="true">https://with-context.co${link}</guid>`,
     })),
   });
 }

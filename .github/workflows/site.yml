@@ -86,7 +86,7 @@ jobs:
             url=$(jq -er '.preview_urls[0] | select(type == "string") | select(test("^https://[a-zA-Z0-9.-]+/?$"))' "$RUNNER_TEMP/preview.json")
           else
             node_modules/.bin/cf deploy ./dist
-            url=https://with-context.co
+            url=https://ajay.with-context.co
           fi
           echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "[View site]($url) · $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
