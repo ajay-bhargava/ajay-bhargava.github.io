@@ -10,7 +10,7 @@ Static Astro site served by Cloudflare Workers Static Assets. Use Node 24.22+ LT
 
 Edit `content/home.md` for the opening of the letter and `src/pages/index.astro` for the inline latest post and sign-off, `work.astro` for projects, `consulting.astro` and `content/disclosures.md` for consulting. `content/experience.json` generates both the HTML CV and the PDF (restart dev after CV changes). Add essays to `content/posts/slug.md` with title, quoted YYYY-MM-DD date, and description. Preserve published slugs. Media in `public/media` must be used and safe for public distribution. The writing page and RSS feed are generated; no newsletter account required.
 
-Use fenced `ascii` blocks for diagrams (spaces, up to 40 columns). Link to source figures rather than embedding images. The shared layout follows the system theme by default; the theme button cycles through Catppuccin Latte, Mocha and system.
+Use fenced `ascii` blocks for diagrams (spaces, up to 40 columns). Link to source figures rather than embedding images.
 
 ## Discover private articles locally
 

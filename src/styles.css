@@ -1,4 +1,8 @@
-@import "@fontsource/jersey-10/latin-400.css";
+@font-face {
+  font-family: "Jersey 10";
+  src: url("@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2") format("woff2");
+  font-display: block;
+}
 
 @font-face {
   font-family: JetBrains;
@@ -71,8 +75,7 @@ h6 {
 p {
   margin: 0 0 1.15em;
 }
-a,
-button {
+a {
   color: var(--link);
   text-underline-offset: 0.2em;
   text-decoration-thickness: 1px;
@@ -92,24 +95,12 @@ footer,
   font-size: 0.87em;
   color: var(--muted);
 }
-.eyebrow,
 nav {
   display: flex;
   gap: 0.5rem 1.25rem;
   flex-wrap: wrap;
 }
-.eyebrow {
-  justify-content: space-between;
-}
-button {
-  background: none;
-  border: none;
-  font: inherit;
-  cursor: pointer;
-  padding: 0;
-}
-a:hover,
-button:hover {
+a:hover {
   color: var(--accent);
 }
 time {
@@ -171,14 +162,6 @@ hr {
   border: 0;
   border-top: 1px solid var(--rule);
   margin: 2rem 0;
-}
-@media screen {
-  :root[data-theme="light"] {
-    color-scheme: light;
-  }
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-  }
 }
 @media print {
   :root {
