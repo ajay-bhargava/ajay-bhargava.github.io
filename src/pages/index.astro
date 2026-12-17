@@ -3,13 +3,19 @@ import { Content } from '../../content/home.md';
 import Layout from '../Layout.astro';
 import { posts } from '../posts';
 
-const [latest] = posts;
+const latest = posts.filter((post) => post.date === posts[0]?.date)
+  .sort((a, b) => a.path.localeCompare(b.path));
 ---
-<Layout home title="Ajay Bhargava, PhD" description="I’m a bench scientist turned software and ML engineer in New York. I write about the things I build and consult through With Context.">
+<Layout home title="Ajay Bhargava, PhD" description="I’m a bench scientist turned software and ML engineer in New York. I co-founded Plan Monster and write about the things I build.">
   <Content />
   <p>
-    I <a href="/writing/">write</a>{latest ? <>, here’s my latest: <a href={latest.link}>{latest.title}</a></> : '.'}
+    I <a href="/writing/">write</a>{latest.length === 0 ? '.' : latest.length === 1 ? ', here’s my latest: ' : '. My latest pieces: '}
+    {latest.map((post, i) => <>
+      {i > 0 && (i === latest.length - 1 ? ' and ' : ', ')}
+      <a href={post.link}>{post.title}</a>
+    </>)}
   </p>
-  <p>You can read about <a href="/work/">my work</a> or take a look at <a href="/cv/">my CV</a>. I advise startups through my consulting practice, <a href="/consulting/">With Context</a>.</p>
+  <p>In the past, I advised startups and built software for them through my consulting practice, <a href="/consulting/">With Context</a>.</p>
+  <p>You can read about <a href="/work/">my work</a>, take a look at <a href="/cv/">my CV</a>, or <a href="mailto:consulting@with-context.co">email me</a>.</p>
   <p><em>Thanks for stopping by,</em><br /><em>Ajay</em></p>
 </Layout>
