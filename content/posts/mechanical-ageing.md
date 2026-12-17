@@ -18,7 +18,7 @@ First, what do we know about plastic structures?
 
 Take a lid made of polypropylene. If you could get close enough to see the individual molecules, you'd find long chains. In places, stretches of those chains pack neatly alongside one another, forming thin crystals. In between, they're considerably less tidy.
 
-```
+```ascii
     │ │ │ │ │ │ │ │
     │ │ │ │ │ │ │ │   ordered
     ╰─╯ │ ╰─╯ │ ╰─╯
@@ -35,7 +35,7 @@ So what's going on in the untidy bit in the middle?
 
 Some chains loop back into the crystal they came from. Others reach across to another crystal. The chains that connect two crystals are called *tie molecules*.
 
-```
+```ascii
       a loop          a tie
 
       ██████          ██████
@@ -53,7 +53,7 @@ In [a study of polypropylene by Małgorzata Polinska and colleagues](https://pmc
 
 As the degree of compression increased, the disordered material between the crystals got softer, then stiffer.
 
-```
+```ascii
 Stiffness between the crystals
 
 higher |                         *
@@ -79,17 +79,17 @@ If I asked you what was important about the order of things in DNA, you'd probab
 
 What happens if we keep the sequence the same and change how the string folds?
 
-```
-     ─────────────────────   DNA
+```ascii
+ ─────────────────────   DNA
 
-     ──(●)──(●)──(●)──(●)─   wrapped around
-                             protein cores
+ ──(●)──(●)──(●)──(●)─   wrapped around
+                         protein cores
 
-        (●)──(●)──(●)
-         │          ╲
-        (●)         (●)      folded in space
-          ╲         ╱
-           (●)───(●)
+    (●)──(●)──(●)
+     │          ╲
+    (●)         (●)      folded in space
+      ╲         ╱
+       (●)───(●)
 ```
 
 Each little bead represents a length of DNA wound around a group of proteins called histones. DNA and its associated proteins make up *chromatin*. Folding the chain can bring two stretches of DNA that are very far apart along the sequence right next to one another in space. [Other proteins can bridge them](https://elifesciences.org/articles/63972).
@@ -100,7 +100,7 @@ A bridge is quite different from two strands happening to be close together. Pul
 
 Just inside the membrane surrounding the nucleus is a [mesh of protein filaments called lamins](https://pubmed.ncbi.nlm.nih.gov/28241138/). Parts of the chromatin are tethered to this mesh.
 
-```
+```ascii
              pull
               ↑
        ╭══════╧══════╮
@@ -134,7 +134,7 @@ But how good is it at doing that at eighty? And how much would the answer vary b
 
 YAP and TAZ help cells respond to their mechanical surroundings. Read across each row to see what happened to nuclear shape when the researchers changed the activity of these proteins.
 
-```
+```ascii
 Cells from young mice
 
   Control         YAP and TAZ

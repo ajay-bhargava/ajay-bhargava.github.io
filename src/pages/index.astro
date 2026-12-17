@@ -1,7 +1,16 @@
 ---
 import { Content } from '../../content/home.md';
 import Layout from '../Layout.astro';
+import { posts } from '../posts';
 ---
 <Layout home title="Ajay Bhargava, PhD" description="I’m a scientist and software engineer in New York. I write about the things I build and consult through With Context.">
   <Content />
+  <section aria-labelledby="recent-writing">
+    <h2 id="recent-writing">Recent writing</h2>
+    {posts.slice(0, 3).map(post => <p>
+      <a href={post.link}>{post.title}</a><br />
+      <em>{post.description}</em>
+    </p>)}
+    <a href="/writing/">All writing →</a>
+  </section>
 </Layout>
