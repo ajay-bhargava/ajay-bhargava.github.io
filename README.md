@@ -12,6 +12,18 @@ Edit `content/home.md` for the letter, `work.astro` for projects, `consulting.as
 
 Use fenced `ascii` blocks for diagrams (spaces, up to 40 columns). Link to source figures rather than embedding images. The shared layout follows the system theme by default; the theme button cycles through Catppuccin Latte, Mocha and system.
 
+## Discover private articles locally
+
+Run `npm run articles` from the portfolio. It fetches the sibling `../writing` repo’s `origin/main` without changing the working tree. It lists the last commit and ID for every `drafts/PROJECT/SLUG/article.md`, including work pushed from another device. “Slug exists” means the filename is taken, not that the two versions match. No private credentials go to public CI.
+
+For a new article, sync the private checkout, review its writeup preview and get explicit approval for the exact public copy and date. Generate the private handoff with the writeup tool. Then, on a clean portfolio review branch:
+
+```sh
+npm run articles -- PROJECT/SLUG YYYY-MM-DD APPROVED_SHA256
+```
+
+This verifies the latest remote text against the approved preview hash and the local handoff. It runs checks and commits only the new post locally. On check failure the file stays uncommitted for review. Inspect `git show`, then push the branch when ready for a **public** PR. Never put a private draft, transcript or research ledger in this repo. Discovery is on demand, not a background service.
+
 ## GitHub Actions → Cloudflare
 
 `.github/workflows/site.yml` runs `npm run check` on PRs targeting `main` and pushes to `main`. Each deploy uses that run’s checked `dist/` artifact. PRs test GitHub’s proposed merge; production rebuilds the actual `main` commit, not a potentially stale preview artifact.

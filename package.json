@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/cv.mjs && astro dev",
+    "articles": "node scripts/articles.mjs",
     "build": "node scripts/cv.mjs && astro build && npm run audit:hosting",
     "audit:hosting": "node scripts/check.mjs",
     "preview": "astro preview",
