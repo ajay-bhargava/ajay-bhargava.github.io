@@ -2,15 +2,17 @@
 import { Content } from '../../content/home.md';
 import Layout from '../Layout.astro';
 import { posts } from '../posts';
+
+const [latest] = posts;
 ---
 <Layout home title="Ajay Bhargava, PhD" description="I’m a scientist and software engineer in New York. I write about the things I build and consult through With Context.">
   <Content />
-  <section aria-labelledby="recent-writing">
-    <h2 id="recent-writing">Recent writing</h2>
-    {posts.slice(0, 3).map(post => <p>
-      <a href={post.link}>{post.title}</a><br />
-      <em>{post.description}</em>
-    </p>)}
-    <a href="/writing/">All writing →</a>
-  </section>
+  <p>
+    I <a href="/writing/">write about what I’m learning</a>.{latest && <>
+      {latest.title.endsWith('?') ? ' Lately, I’ve been wondering: ' : ' My latest piece is '}
+      <a href={latest.link}>{latest.title}</a>{!/[.!?]$/.test(latest.title) && '.'}
+    </>}
+  </p>
+  <p>You can read about <a href="/work/">my work</a> or take a look at <a href="/cv/">my CV</a>. If you’d like to work together, I consult through <a href="/consulting/">With Context</a>.</p>
+  <p><em>Thanks for stopping by,</em><br /><em>Ajay</em></p>
 </Layout>
