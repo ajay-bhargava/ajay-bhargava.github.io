@@ -31,9 +31,7 @@ Finding the right visual cues to unlock the right access of the relevant digital
 
 ### Thank you to our military-service members
 
-I spent months working intensively on projects with AFC (now TRADOC) when I was at Actuate and that culminated in a test of my work in a life-fire exercise on a base (poorly pictured below - lets just say an M109A7 firing down range will scare the shit out of you). I might look like a total dork here but it was honestly one of the most humbling and informative learning experiences of my life. I am truly humbled by our service-members. Without this there would be no concept of "With Context".
-
-![image](/media/4ad64a26ce60435fd5fa496797c16bf8.jpg){: width="100%"}
+I spent months working intensively on projects with AFC (now TRADOC) when I was at Actuate and that culminated in a test of my work in a life-fire exercise on a base ([poorly pictured here](/media/4ad64a26ce60435fd5fa496797c16bf8.jpg) - lets just say an M109A7 firing down range will scare the shit out of you). I might look like a total dork here but it was honestly one of the most humbling and informative learning experiences of my life. I am truly humbled by our service-members. Without this there would be no concept of "With Context".
 
 ### Using well designed decision support AR systems
 
@@ -87,7 +85,21 @@ The smartphone app is an "intention-driven" interaction. You buy it, you touch i
 
 In AR, because the visual world is the interface, we'll be accessing **different** overlay AI agents that own and curate relevant context to your interface at that moment. I call them `Contexts` for short. They wont be something you touch, or intentionally download, they will function specific to visual context. You will be the decision engine, not the app. The net effect of this is: you won't have to unravel structured visual understanding into low bitrate "words" with your brain, `Contexts` will see what you see and do what you normally would've done with your phone to aid your decision making. I believe this will be of higher use to society than apps ever were.
 
-![image](/media/8e7e3e3df2f285fb45ede004c3c60428.png){: width="100%"}
+```ascii
+   phone              glasses
+     │                   │
+  see a place         see a place
+     │                   │
+  open app               │
+     │                   │
+  type a query           │
+     │                   │
+  read results        see a hint
+     │                   │
+     ╰─────▶ decide ◀────╯
+```
+
+[Original comparison](/media/8e7e3e3df2f285fb45ede004c3c60428.png)
 
 ### Monetization is ambient and quality reinforcing
 
@@ -115,7 +127,19 @@ Most apps don't leave you with an "actionable" insight, despite leaving you deli
 
 Every AR device manufacturer has some form of a developer SDK that enables device level control of the hardware. [Mentra OS](https://github.com/Mentra-Community/MentraOS?tab=readme-ov-file) is no exception here, providing abstraction over multiple devices to enable developers to readily create applications for a suite of AR glasses.
 
-![image](/media/50c006594f9e6c81ebe88c5d66fd2a48.png){: width="100%"}
+```ascii
+         one application
+                │
+          ╭─────┴────╮
+          │ MentraOS │
+          ╰─────┬────╯
+      ╭─────────┼─────────╮
+    SDK A     SDK B     SDK C
+      │         │         │
+    ◯─◯       ◯─◯       ◯─◯
+```
+
+[Original platform illustration](/media/50c006594f9e6c81ebe88c5d66fd2a48.png)
 
 #### Note about Mentra
 

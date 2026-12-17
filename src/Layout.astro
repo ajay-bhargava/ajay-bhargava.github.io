@@ -6,6 +6,7 @@ interface Props {
   description: string;
   label?: string;
   home?: boolean;
+  article?: boolean;
 }
 const { title, description, label, home = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -19,12 +20,22 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     {Astro.url.pathname === '/404/' ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="alternate" type="application/rss+xml" title="Ajay Bhargava" href="/feed.xml" />
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
   </head>
   <body>
-    <main class:list={{letter: home}}>
+    <main>
       <header>
-        <div class="eyebrow">{home ? 'New York' : <a href="/">← Ajay Bhargava</a>}</div>
+        <div class="eyebrow">
+          {home ? 'New York' : <a href="/">← Ajay Bhargava</a>}
+          <button type="button" hidden id="theme" aria-label="Change color scheme"></button>
+        </div>
         <h1>{title}</h1>
+        {Astro.props.article && <p class="lede">{description}</p>}
         {label && <p class="meta">{label}</p>}
       </header>
       <slot />
@@ -39,5 +50,26 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         <a href="/">Home</a><a href="/writing/">Writing</a><a href="/work/">Work</a><a href="/consulting/">Consulting</a><a href="/cv/">CV</a>
       </nav>}
     </footer>
+    <script>
+      const button = document.querySelector<HTMLButtonElement>('#theme');
+      if (!button) throw new Error('Missing theme button');
+      const root = document.documentElement;
+      const themes = ['', 'light', 'dark'];
+      const names = ['system', 'latte', 'mocha'];
+      let index = Math.max(0, themes.indexOf(root.dataset.theme ?? ''));
+      const render = () => {
+        button.textContent = `[ ${names[index]} ]`;
+        button.setAttribute('aria-label', `Theme: ${names[index]}. Switch to ${names[(index + 1) % themes.length]}`);
+      };
+      render();
+      button.hidden = false;
+      button.onclick = () => {
+        index = (index + 1) % themes.length;
+        const scheme = themes[index] ?? '';
+        root.dataset.theme = scheme;
+        render();
+        try { localStorage.setItem('theme', scheme); } catch {}
+      };
+    </script>
   </body>
 </html>

@@ -8,7 +8,7 @@ export function getStaticPaths() {
 }
 const { title, description, label, Content } = Astro.props;
 ---
-<Layout {title} {description} {label}>
+<Layout article {title} {description} {label}>
   <article><Content /></article>
   <p><a href="/writing/">← All writing</a></p>
 </Layout>
