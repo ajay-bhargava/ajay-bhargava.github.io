@@ -44,6 +44,8 @@ jobs:
     if: github.event_name == 'push' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      url: ${{ steps.publish.outputs.url }}
     environment:
       name: ${{ github.event_name == 'push' && 'production' || 'preview' }}
       url: ${{ steps.publish.outputs.url }}
@@ -88,6 +90,44 @@ jobs:
           fi
           echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "[View site]($url) · $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+
+  preview-comment:
+    needs: [deploy, cleanup]
+    if: >-
+      !cancelled() && github.event_name == 'pull_request' &&
+      (needs.deploy.result == 'success' || needs.cleanup.result == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Keep one preview comment per PR
+        uses: actions/github-script@v7
+        env:
+          PREVIEW_URL: ${{ needs.deploy.outputs.url }}
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const issue = { ...context.repo, issue_number: pr.number };
+            const marker = '<!-- portfolio-cloudflare-preview -->';
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              ...issue, per_page: 100
+            });
+            const previous = comments.find(c =>
+              c.user.login === 'github-actions[bot]' && c.body?.startsWith(marker)
+            );
+            const closed = context.payload.action === 'closed';
+            if (closed && !previous) return;
+            const url = process.env.PREVIEW_URL;
+            if (!closed && !url) throw new Error('Missing preview URL');
+            const body = closed
+              ? `${marker}\nCloudflare preview removed after this PR was ${pr.merged ? 'merged' : 'closed'}.`
+              : `${marker}\n✅ **Cloudflare preview ready**\n\n[View preview ↗](${url})\n\nCommit: \`${pr.head.sha.slice(0, 7)}\` · Site checks passed`;
+            if (previous) {
+              await github.rest.issues.updateComment({ ...context.repo, comment_id: previous.id, body });
+            } else {
+              await github.rest.issues.createComment({ ...issue, body });
+            }
 
   cleanup:
     if: github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
