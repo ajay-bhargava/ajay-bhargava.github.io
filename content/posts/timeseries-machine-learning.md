@@ -54,7 +54,17 @@ I've devised approaches to determine slip and fall events from camera feeds. Sec
 
 Furthermore, another caveat with working with security cameras is that in order to emphasize detection speed, it is favorable to use YOLO models. These usually require bounding boxes of people as training data. I had a ton of this data on hand while working at Actuate. As a prototype project, I thought I could use a bounding-box to pixelwise estimation model to grok the instance mask of a person. Then, using this data I further trained up a YOLACT model to track the person's instance mask over time. Using mask moments I was able to calculate the principle axis of the mask approximated over a time window then train up a LSTM to classify if a person was standing or falling.
 
-<img loading="lazy" src="/media/slip-and-fall.png" alt="slip and fall">
+```ascii
+    o         o
+   /│\       /╱             o
+    │        ╱          ────┘
+   / \      /│        ──
+ ──────────────────────────────
+    │        ╱           ──
+    principal axis over time →
+```
+
+[Original fall sequence](/media/slip-and-fall.png)
 
 ## Learn why cancer grows the way it does
 
@@ -62,7 +72,18 @@ Lots of people today are pilled on either single-cell genomics or spatial transc
 
 The holy grail is to study the same cancer over time from the initial cell all the way to the final size it grows against (whether that's when the patient is dead or when the cancer hits a boundary condition). Fortunately, I devised a way to study this (forthcoming blog post). What I can say is that when I did study it this way, I found out **why** cancer tissue grows in a similar pattern every time, even though no two cells are identical.
 
-<img loading="lazy" src="/media/clonal-dynamics.png" alt="clonal dynamics">
+```ascii
+                      ╭── ○
+             ╭── ○ ───┤
+             │        ╰── ○
+    ○ ───────┤
+             │        ╭── ●
+             ╰── ● ───┤
+                      ╰── ●
+  founder    daughters    time →
+```
+
+[Original clonal dynamics figure](/media/clonal-dynamics.png)
 
 To create time-series data from imaging data is incredibly challenging and yet incredibly powerful because you can glean how each individual cell behaves within a crowded space over time. By leveraging the right analysis methods for spatiotemporal datasets, you can essentially study matter in the way it actually exists in our world.
 
@@ -120,7 +141,17 @@ The basic premise of a 9-DoF sensor is that it can collect data from the followi
 
 These chips are on the phone's System on a Chip (SoC) but conceptually they are measuring the movement of a "ball" inside a box with sensor endings. Graphically, it looks like this:
 
-<img loading="lazy" src="/media/9-dof-sensor.png" alt="9 dof sensor">
+```ascii
+         z
+    ╭────↑────╮
+    │    │    │  acceleration
+    │    ●────→ x    rotation
+    │   ╱     │  magnetic field
+    ╰──╱──────╯
+      y          3 × 3 axes
+```
+
+[Original sensor illustration](/media/9-dof-sensor.png)
 
 The 9-DoF sensor is a very powerful sensor that can be used to track the movement of a "ball" inside a box with sensor endings.
 
@@ -200,22 +231,29 @@ Out of principle when I'm working with machine learning datasets I try not to ha
 
 ### Intuition
 
-This dataset is a semi-continuous log of the phone's sensors in multiple different contexts. If you were to just chuck all the data into a model, you'd likely have poor discrimination between the `outdoor` and `indoor` class because there are so many additional contexts that the person is in. For example a person can be outside but also inside a car. Indeed this is captured by the author and can be better described in the [Youtube](https://www.youtube.com/watch?v=2cuhvEQZ_sI&themeRefresh=1) video linked to this dataset. Furthermore, this graph clearly articulates all the captured contexts for a typical user in the study.
+This dataset is a semi-continuous log of the phone's sensors in multiple different contexts. If you were to just chuck all the data into a model, you'd likely have poor discrimination between the `outdoor` and `indoor` class because there are so many additional contexts that the person is in. For example a person can be outside but also inside a car. Indeed this is captured by the author and can be better described in the [Youtube](https://www.youtube.com/watch?v=2cuhvEQZ_sI&themeRefresh=1) video linked to this dataset. Here’s how several labels can overlap at a single moment:
 
-<img loading="lazy" src="/media/extrasensory-data-scope.png" alt="extrasensory data scope">
+```ascii
+   outdoors  ────────────────
+   in a car       ───────────
+    sitting       ───────────
+                        ↑
+                    one sample
+```
+
+[Full context timeline](/media/extrasensory-data-scope.png)
 
 Diving a bit deeper, the dataset contains temporal windows of the following phone sensors:
 
-<div class="row mt-3">
-    <div class="col-sm mt-3 mt-md-0">
-        <div class="caption">Accelerometer</div>
-        <img loading="lazy" src="/media/example_phone_acc.png" alt="example phone acc">
-    </div>
-    <div class="col-sm mt-3 mt-md-0">
-        <div class="caption">Audio</div>
-        <img loading="lazy" src="/media/example_audio.png" alt="example audio">
-    </div>
-</div>
+```ascii
+             one window
+           ├──────────────┤
+  motion   ▁▂▅▇▃▂▅▇▃▂▅▇▃▂▁▁
+  audio    ▂▁▁▂▃▅▂▇▅▂▁▂▁▁▂▁
+                   time →
+```
+
+These traces are illustrative. See the recorded [accelerometer](/media/example_phone_acc.png) and [audio](/media/example_audio.png) samples.
 
 I had a thought. What if i narrow the context of the data to be used in the model to the point in the dataset where the person is transitioning between the outside and inside (e.g. immediately upon entering an enclosed building or leaving it?) This would increase the relevant number of samples to a value twice the number of users in the dataset.
 
@@ -296,9 +334,17 @@ def mark_transition_windows(X, col_inside, col_outside, window_size, label_names
 
 ### Visual Description
 
-Visually this could also be described as the graph below. The transition points are marked in purple with the before and after window of ~5 minutes marked in red and green respectively. The analysis isn't completely perfect but it is directionally correct for the length of time I worked on this for a proof of concept.
+I took about five minutes of readings on either side of each transition. The analysis isn't completely perfect but it is directionally correct for the length of time I worked on this for a proof of concept.
 
-<img loading="lazy" src="/media/5EF64122-B513-46AE-BCF1-E62AAC285D2C.png" alt="Sensor readings">
+```ascii
+              doorway
+                 ↓
+   outside       │       inside
+   ├─────────────┼─────────────┤
+  −5 min         0          +5 min
+```
+
+[Original sensor readings](/media/5EF64122-B513-46AE-BCF1-E62AAC285D2C.png)
 
 ## Cleaning and preparing the dataset
 
@@ -374,7 +420,20 @@ There are many ways to classify time-series data. Most of the approaches are int
 
 `InceptionTime` works in a similar way as `AlexNet`. You have a sliding window of `m` filters on the multivariate time-series. In the case of my dataset its 225 features over 5 minutes. What this does is that it reduces the dimensionality of the time-series from 225 features to the number of filters. This "bottlenecking" reduces the multi-variate features of the feature space (that's accelerometer, gyroscope etc.,) to a set of `m` filters.
 
-<img loading="lazy" src="/media/InceptionTime-Architecture.png" alt="InceptionTime Architecture">
+```ascii
+      multivariate input
+             │
+        bottleneck
+             │
+    ╭────────┼────────╮
+    ▼        ▼        ▼
+  short    medium    long
+    ╰────────┼────────╯
+             ▼
+    combine filter outputs
+```
+
+[Full InceptionTime architecture](/media/InceptionTime-Architecture.png)
 
 You can think of this the same way as a multi-dimensional image. If you've ever worked in science and have used the `.czi` format from Zeiss you know that a typical fluorescence image can be a 4-30 dimensional image based on the number of channels collected at various filter-band passes or excitations based on your laser. Time series works the same way in the multi-variate space. The time dimension is only collapsed in the very last layer. What happens there is just some pooling of the time-series against the collapsed `m` features from the sliding window over the time-series. This is also why making sure you choose a temporal window that's cleanly defined is so important.
 

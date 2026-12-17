@@ -36,6 +36,13 @@ for (const file of files) {
   const $ = load(text);
   if ($('h1').length !== 1 || text.includes('{%'))
     errors.add(`${file}: check heading or Liquid tags`);
+  if (file.startsWith('blog/') && $('article img, article picture').length)
+    errors.add(`${file}: use an ascii fence and link to the original figure instead`);
+  for (const diagram of $('pre > code.language-ascii')) {
+    const lines = $(diagram).text().trimEnd().split('\n');
+    if (lines.length < 2 || lines.some((line) => line.includes('\t') || line.length > 40))
+      errors.add(`${file}: use multiple lines, spaces and at most 40 columns for diagrams`);
+  }
   for (const el of $('[href],[src]')) {
     const ref = el.attribs.href ?? el.attribs.src;
     if (!ref) {

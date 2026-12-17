@@ -13,13 +13,25 @@ I'm fascinated by the idea of clairvoyance. The word itself literally means "cle
 
 ## What did I make?
 
-Clairvoyant is a real-time voice transcription and intelligent context-aware assistant. It captures audio, transcribes it as text, processes it through multiple cascades of AI agents, and then provides personalized responses using multiple AI tools to pass informative context back to the user's wave-guide optics HUD. During this process, Clairvoyant simultaneously captures all transcribed audio and adds it to memory. Over time, the user can [achieve 20/20 hindsight](https://youtu.be/JrGYLNHfUwE?si=GDZbjTGA7rdpwqGG)
+Clairvoyant is a real-time voice transcription and intelligent context-aware assistant. It captures audio, transcribes it as text, processes it through multiple cascades of AI agents, and then provides personalized responses using multiple AI tools to pass informative context back to the user's wave-guide optics HUD. During this process, Clairvoyant simultaneously captures all transcribed audio and adds it to memory. Over time, the user can [achieve 20/20 hindsight](https://youtu.be/JrGYLNHfUwE?si=GDZbjTGA7rdpwqGG) and recall from their memories things that matter to them. I've found it useful to remember things that I said, things that I've heard, and reflection on the questions I've asked about over a growing number of weeks and months. In short, I'm getting closer to my vision of having E.D.I.T.H, JARVIS, and Cortana.
 
-<p align="center">
-  <img src="/media/948c117ffc7e3806075f079f43823df8.gif" alt="image" />
-</p>
+```ascii
+  microphone
+       │
+       ▼
+  transcript ──────────╮
+       │               ▼
+       ▼            memory
+    router             │
+       │               │
+       ▼               │
+  agents + tools ◀─────╯
+       │
+       ▼
+  glasses display
+```
 
-and recall from their memories things that matter to them. I've found it useful to remember things that I said, things that I've heard, and reflection on the questions I've asked about over a growing number of weeks and months. In short, I'm getting closer to my vision of having E.D.I.T.H, JARVIS, and Cortana.
+[Watch the demo (GIF)](/media/948c117ffc7e3806075f079f43823df8.gif)
 
 > 💬 **Show me the code**
 >
@@ -354,7 +366,21 @@ test test_memory_2 {
 
 #### Create a separation of concerns for your tools with handlers
 
-<img src="/media/382aca351e6ee17234d581ebc05493b4.png" alt="image" style="max-width: 100%; height: auto; display: block; margin: 0 auto;">
+```ascii
+          search request
+                 │
+       ╭─────────▼─────────╮
+       │    web handler    │
+       │                   │
+       │   search tool     │
+       │        ↓          │
+       │   result summary  │
+       ╰─────────┬─────────╯
+                 ▼
+            HUD text
+```
+
+[Original handler diagram](/media/382aca351e6ee17234d581ebc05493b4.png)
 
 In all the subsequent applications I've developed, I've maintained the pattern where handlers call tools. Like tools, AI agents are handled by the handler. That way they are constrained by the control flow. See the example below:
 
@@ -587,9 +613,15 @@ Even if we could just have self versus other in a latency sensitive way, that wo
 
 This work has got me thinking about memory at a deeper level. What if AI glasses become democratized? If everyone had memory embedded into their glasses, then could we all just have access to each other's memory? Could we create a "hivemind" type experience where AI becomes the propagator of shared intuition, reasoning, and understanding? More on this when the time is right!
 
-<p align="center">
-  <img src="/media/061f8410b0ae1ad37c390f5cec46881e.png" alt="image" />
-</p>
+```ascii
+  my notes            your notes
+      │                   │
+      ╰─────────┬─────────╯
+                ▼
+         shared memory?
+```
+
+[Original illustration](/media/061f8410b0ae1ad37c390f5cec46881e.png)
 
 ## Conclusion
 
