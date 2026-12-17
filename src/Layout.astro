@@ -1,5 +1,6 @@
 ---
 import headingFont from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
+import Portrait from './Portrait.astro';
 import './styles.css';
 
 interface Props {
@@ -25,7 +26,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <main>
-      <header>
+      <header class:list={{ home }}>
+        {home && <Portrait />}
         <div class="eyebrow">
           {home ? 'New York' : <a href="/">← Ajay Bhargava</a>}
         </div>
@@ -36,14 +38,21 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <footer>
-      {home ? <nav aria-label="Elsewhere">
-        <a href="https://x.com/0x1F9ED">X</a>
-        <a href="https://github.com/ajay-bhargava">GitHub</a>
-        <a href="https://www.linkedin.com/in/ajaybhargava/">LinkedIn</a>
-        <a href="/feed.xml">RSS</a>
-      </nav> : <nav aria-label="More pages">
-        <a href="/">Home</a><a href="/writing/">Writing</a><a href="/work/">Work</a><a href="/consulting/">Consulting</a><a href="/cv/">CV</a>
-      </nav>}
+      <nav aria-label="Footer">
+        {!home && <a href="/">Home</a>}
+        <a href="/writing/">Writing</a>
+        {home ? <>
+          <a href="https://x.com/0x1F9ED">X</a>
+          <a href="https://github.com/ajay-bhargava">GitHub</a>
+          <a href="https://www.linkedin.com/in/ajaybhargava/">LinkedIn</a>
+          <a href="/feed.xml">RSS</a>
+        </> : <>
+          <a href="/work/">Work</a>
+          <a href="/consulting/">Consulting</a>
+          <a href="/cv/">CV</a>
+        </>}
+        <a href="/disclosures/">Disclosures</a>
+      </nav>
     </footer>
   </body>
 </html>

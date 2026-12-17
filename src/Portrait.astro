@@ -1,0 +1,25 @@
+---
+import face from './portrait.txt?raw';
+---
+<svg viewBox="43 20 432 540" role="img" aria-label="ASCII portrait of Ajay Bhargava">
+  {face.split('\n').map((row, i) => <text x="0" y={14 * i + 12}>{row.replaceAll(' ', '\u00a0')}</text>)}
+</svg>
+
+<style>
+  svg {
+    display: none;
+    font: 700 16.66px JetBrains, monospace;
+    text-rendering: geometricPrecision;
+    fill: var(--blue);
+    user-select: none;
+  }
+  @media (min-width: 36rem) {
+    svg {
+      display: block;
+      float: right;
+      width: 30%;
+      /* Start at the name, below the New York label. */
+      margin: 3.5rem 0 1rem 1rem;
+    }
+  }
+</style>

@@ -6,7 +6,7 @@ const files = readdirSync('dist', { recursive: true, encoding: 'utf8' });
 const html = files.filter((f) => f.endsWith('.html'));
 /** @param {string} file */
 const read = (file) => readFileSync(`dist/${file}`, 'utf8');
-const origin = 'https://with-context.co';
+const origin = 'https://ajay.with-context.co';
 const legacy =
   /\b(?:ajay-bhargava\.github\.io|consulting\.with-context\.co|[\w.-]+\.(?:amazonaws\.com|cloudfront\.net|vercel\.app))\b/i;
 const errors = new Set();
