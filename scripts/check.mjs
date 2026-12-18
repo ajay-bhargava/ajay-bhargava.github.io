@@ -34,6 +34,14 @@ for (const file of files) {
   if (hit) errors.add(`${file}: old host ${hit[0]}`);
   if (!file.endsWith('.html')) continue;
   const $ = load(text);
+  if (file.endsWith('index.html')) {
+    const image = file.replace(/index\.html$/, 'preview.png');
+    assert.equal($('meta[property="og:image"]').attr('content'), `${origin}/${image}`);
+    assert.equal($('meta[property="og:title"]').attr('content'), $('title').text());
+    const png = readFileSync(`dist/${image}`);
+    assert.equal(png.readUInt32BE(16), 1200, image);
+    assert.equal(png.readUInt32BE(20), 630, image);
+  }
   if ($('h1').length !== 1 || text.includes('{%'))
     errors.add(`${file}: check heading or Liquid tags`);
   if (file.startsWith('blog/') && $('article img, article picture').length)
