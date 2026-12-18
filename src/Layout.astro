@@ -12,6 +12,8 @@ interface Props {
 }
 const { title, description, label, home = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const pageTitle = home ? title : `${title} — Ajay Bhargava`;
+const preview = new URL('preview.png', canonical);
 ---
 <!doctype html>
 <html lang="en">
@@ -19,9 +21,21 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta charset="utf-8" />
     <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>{home ? 'Ajay Bhargava, PhD' : `${title} — Ajay Bhargava`}</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    {Astro.url.pathname === '/404/' ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {Astro.url.pathname === '/404/' ? <meta name="robots" content="noindex" /> : <>
+      <link rel="canonical" href={canonical} />
+      <meta property="og:url" content={canonical.href} />
+      <meta property="og:type" content={Astro.props.article ? 'article' : 'website'} />
+      <meta property="og:title" content={pageTitle} />
+      <meta property="og:description" content={description} />
+      <meta property="og:image" content={preview.href} />
+      <meta property="og:image:type" content="image/png" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={`${title} beside an ASCII portrait of Ajay Bhargava`} />
+      <meta name="twitter:card" content="summary_large_image" />
+    </>}
     <link rel="alternate" type="application/rss+xml" title="Ajay Bhargava" href="/feed.xml" />
   </head>
   <body>
